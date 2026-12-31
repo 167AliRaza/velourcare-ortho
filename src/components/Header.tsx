@@ -162,7 +162,7 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
           </nav>
 
           {/* Desktop Right Button */}
-          <div className="hidden lg:flex items-center">
+          <div className="hidden lg:flex items-center space-x-3">
             <button
               id="header-cta-button"
               onClick={() => handleLinkClick("trial-case")}
@@ -253,7 +253,7 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
               </div>
             </motion.nav>
 
-            <div className="border-t border-slate-100 bg-white px-5 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+            <div className="border-t border-slate-100 bg-white px-5 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-3">
               <button
                 id="mobile-header-cta"
                 onClick={() => handleLinkClick("trial-case")}

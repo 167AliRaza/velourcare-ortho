@@ -192,7 +192,7 @@ export default function InteractiveForm({ defaultEnquiryType = "general" }: Inte
           </div>
 
           {errorMsg && (
-            <div id="form-error" className="bg-red-50 text-red-700 text-xs font-semibold px-4 py-3 rounded-xl border border-red-100">
+            <div id="form-error" role="alert" aria-live="assertive" className="bg-red-50 text-red-700 text-xs font-semibold px-4 py-3 rounded-xl border border-red-100">
               {errorMsg}
             </div>
           )}
@@ -304,7 +304,7 @@ export default function InteractiveForm({ defaultEnquiryType = "general" }: Inte
                   onChange={handleInputChange}
                   className="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-slate-800 text-sm focus:border-brand-500 bg-white"
                 >
-                  <option value="">Select a time slot</option>
+                  <option value="" disabled>Select a time slot</option>
                   <option value="09:00 AM">09:00 AM (SGT)</option>
                   <option value="11:00 AM">11:00 AM (SGT)</option>
                   <option value="02:00 PM">02:00 PM (SGT)</option>
@@ -370,7 +370,11 @@ export default function InteractiveForm({ defaultEnquiryType = "general" }: Inte
               className="w-5 h-5 rounded text-brand-600 focus:ring-brand-100 border-slate-300 mt-0.5 cursor-pointer"
             />
             <label htmlFor="agreedToTerms-checkbox" className="text-xs text-slate-500 leading-relaxed cursor-pointer select-none">
-              I agree to the processing of clinical medical data in accordance with Vélourcare Ortho's Privacy Policy and regional patient confidentiality requirements (HIPAA/PDPA).
+              I agree to Vélourcare Ortho's{" "}
+              <a href="/terms-of-service" target="_blank" rel="noopener noreferrer" className="text-brand-600 underline underline-offset-2 hover:text-brand-700 transition-colors">Terms &amp; Conditions</a>,{" "}
+              <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-brand-600 underline underline-offset-2 hover:text-brand-700 transition-colors">Privacy Policy</a>, and{" "}
+              <a href="/refund-policy" target="_blank" rel="noopener noreferrer" className="text-brand-600 underline underline-offset-2 hover:text-brand-700 transition-colors">Refund Policy</a>{" "}
+              in accordance with regional patient confidentiality requirements (PECA/PMC).
             </label>
           </div>
 

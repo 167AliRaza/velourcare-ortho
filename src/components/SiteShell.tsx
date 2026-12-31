@@ -27,7 +27,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
   const onNavigate = (page: string) => router.push(paths[page] ?? "/");
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50/20 text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-slate-50/20 text-slate-800 antialiased selection:bg-brand-500 selection:text-white relative">
       <Header currentPage={currentPage} onNavigate={onNavigate} />
       <main className="flex-grow">{children}</main>
       <Footer onNavigate={onNavigate} />

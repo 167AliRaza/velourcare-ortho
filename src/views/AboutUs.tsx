@@ -5,29 +5,29 @@ import RevealGroup from "../components/RevealGroup";
 export default function AboutUs() {
   const team = [
     {
-      name: "Dr. Marcus Vance, DDS, MS",
+      name: "Dr Syed Ali Haider, DDS",
       role: "Supervising Orthodontist",
-      bio: "Board-certified orthodontist with over 18 years of experience. Reviews and supervises custom staging plans for clinical safety.",
-      image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=300&auto=format&fit=crop"
+      bio: "Board-certified orthodontist. Reviews and supervises custom staging plans for clinical safety.",
+      image: "/images/dr-syed-ali-haider.jpg"
     },
  
     {
-      name: "Dr. Amanda Ross, DDS",
+      name: "Dr. Zenab Bokhari, BDS",
       role: "Clinical Treatment Doctor",
-      bio: "Experienced clinician focused on case validation, patient assessment, and biomechanical safety checks.",
-      image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=300&auto=format&fit=crop"
+      bio: "Experienced clinician with over 6 years of clinical experience, focused on case validation, patient assessment, and biomechanical safety checks.",
+      image: "/images/dr-zenab-bokhari.jpg"
     },
     {
-      name: "Alex Mercer, CO",
+      name: "Muhammad Ahmad, CO",
       role: "Lead Aligner Planning Expert",
-      bio: "Specialist in computer-aided staging and polymer behavior, refining tooth-movement sequences for a close and comfortable fit.",
-      image: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?q=80&w=300&auto=format&fit=crop"
+      bio: "Specialist with over 4 years of experience in Exocad and aligners, refining tooth-movement sequences for a close and comfortable fit.",
+      image: "/images/muhammad-ahmad.jpg"
     },
     {
-      name: "Jordan Brooks, CDT",
+      name: "Nomair Ahmad, CDT",
       role: "Certified Dental Technologist",
-      bio: "Digital design specialist who assists doctors with accurate dental alignment plans.",
-      image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=300&auto=format&fit=crop"
+      bio: "Digital design specialist with over 5 years of experience in manual lab and aligners, assisting doctors with accurate dental alignment plans.",
+      image: "/images/nomair-ahmad.jpg"
     }
   ];
 
@@ -39,8 +39,8 @@ export default function AboutUs() {
     },
     {
       icon: <Microscope className="w-6 h-6 text-brand-600" />,
-      title: "Biomaterial Innovation",
-      desc: "Our Class-VI PETG polymers are selected for steady, gentle pressure while keeping the trays clear."
+      title: "Premium Materials",
+      desc: "Our medical-grade clear materials are chosen for steady, gentle pressure while keeping the trays crystal-clear."
     },
     {
       icon: <Shield className="w-6 h-6 text-brand-600" />,
@@ -62,15 +62,16 @@ export default function AboutUs() {
           />
         </div>
         <Reveal className="layout-container relative z-10 text-center space-y-4">
-          <div className="inline-flex items-center space-x-2.5 bg-white/5 text-white/70 px-4 py-1.5 rounded-full border border-white/10 text-[10px] font-medium uppercase tracking-[0.2em]">
-            <Users className="w-3 h-3" />
+          <div className="badge badge-underline badge-underline--dark" id="badge-underline-dark">
+            <Users className="badge-icon" />
             <span>The Vélourcare Foundation</span>
+            <div className="badge-underline__line badge-underline__line--gold"></div>
           </div>
           <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-none">
             About Us
           </h1>
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-            Founded by clinical orthodontists, Vélourcare Ortho is built around careful diagnosis, biocompatible materials, and consistent lab workflows.
+            Founded by clinical orthodontists, Vélourcare Ortho is built around careful diagnosis, medical-grade materials, and consistent lab workflows.
           </p>
         </Reveal>
       </section>
@@ -101,7 +102,7 @@ export default function AboutUs() {
               In 2021, our founders saw clear aligner treatment becoming too commercial and too automated. Some direct-to-consumer providers were shipping aligners without complete orthodontic examinations or close doctor supervision.
             </p>
             <p className="text-slate-600 text-sm leading-relaxed">
-              Vélourcare Ortho was created to bring doctor oversight back into the process. We combine modern 3D thermoforming with structured clinical review. Today, we support doctor partners and direct patients, with every case checked before treatment moves forward.
+              Vélourcare Ortho was created to bring doctor oversight back into the process. We combine modern 3D fabrication with structured clinical review. Today, we support doctor partners and direct patients, with every case checked before treatment moves forward.
             </p>
           </Reveal>
         </div>

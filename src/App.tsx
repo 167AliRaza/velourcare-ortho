@@ -16,6 +16,8 @@ import Contact from "./views/Contact";
 import Blogs from "./views/Blogs";
 import FAQs from "./views/FAQs";
 import PrivacyPolicy from "./views/PrivacyPolicy";
+import TermsOfService from "./views/TermsOfService";
+import RefundPolicy from "./views/RefundPolicy";
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<string>("home");
@@ -42,6 +44,8 @@ export default function App() {
           "blogs",
           "faqs",
           "privacy-policy",
+          "terms-of-service",
+          "refund-policy",
         ].includes(hash)
       ) {
         setCurrentPage(hash);
@@ -85,6 +89,10 @@ export default function App() {
         return <FAQs />;
       case "privacy-policy":
         return <PrivacyPolicy />;
+      case "terms-of-service":
+        return <TermsOfService />;
+      case "refund-policy":
+        return <RefundPolicy />;
       default:
         return (
           <Home
@@ -96,7 +104,7 @@ export default function App() {
   };
 
   return (
-    <div id="smilyx-app-container" className="min-h-screen flex flex-col bg-slate-50/20 text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+    <div id="smilyx-app-container" className="min-h-screen flex flex-col bg-slate-50/20 text-slate-800 antialiased selection:bg-brand-500 selection:text-white relative">
       {/* Dynamic Header navigation */}
       <Header currentPage={currentPage} onNavigate={handleNavigate} />
 

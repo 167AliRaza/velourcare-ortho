@@ -12,34 +12,43 @@ export default function HowWeTreat() {
   const shouldReduceMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState("crowding");
 
-  const malocclusions = [
+  type Malocclusion = {
+    id: string;
+    title: string;
+    label: string;
+    desc: string;
+    recoveryTime: string;
+    difficulty: string;
+    videoUrl?: string;
+  };
+
+  const malocclusions: Malocclusion[] = [
     {
       id: "crowding",
       title: "Anterior Crowding",
+      label: "Crowding",
       desc: "Teeth overlap, rotate, or bunch together when there is not enough space in the arch. We correct this with planned expansion and careful interproximal alignment.",
       recoveryTime: "6 - 11 Months",
-      difficulty: "Mild to Severe"
-    },
-    {
-      id: "diastema",
-      title: "Diastema & Gaps",
-      desc: "Excess spacing between teeth, often most visible between the upper central incisors. We close these spaces with controlled tooth movement and a retention plan after treatment.",
-      recoveryTime: "4 - 8 Months",
-      difficulty: "Mild to Moderate"
+      difficulty: "Mild to Severe",
+      videoUrl: "https://www.youtube.com/embed/liSgnxg9WFI"
     },
     {
       id: "overbite",
-      title: "Deep Overbite",
+      title: "Deep Bite",
+      label: "Deep Bite",
       desc: "Upper teeth overlap the lower teeth more than they should. Treatment may include planned incisor intrusion and controlled posterior tooth movement.",
       recoveryTime: "9 - 14 Months",
-      difficulty: "Moderate to Severe"
+      difficulty: "Moderate to Severe",
+      videoUrl: "https://www.youtube.com/embed/C5KNHXq-evE"
     },
     {
-      id: "relapse",
-      title: "Post-Ortho Relapse",
-      desc: "Teeth can shift after braces when retainers are not worn consistently. Mild relapse can often be corrected with a shorter aligner sequence.",
-      recoveryTime: "3 - 6 Months",
-      difficulty: "Mild"
+      id: "openbite",
+      title: "Open Bite",
+      label: "Open Bite",
+      desc: "Upper and lower teeth do not make physical contact when the jaws are closed. Treatment involves vertical control and carefully planned aligner attachments to close the bite.",
+      recoveryTime: "8 - 14 Months",
+      difficulty: "Moderate to Severe",
+      videoUrl: "https://www.youtube.com/embed/i0QBv5gHCIg"
     }
   ];
 
@@ -56,14 +65,14 @@ export default function HowWeTreat() {
       title: "Orthodontic Setup & Planning",
       subtitle: "Expert Movement Vectoring",
       desc: "Your custom clear aligner plan is designed by our clinical doctors and an aligner specialist, assisted by a certified dental technologist, under the direct supervision of a licensed master orthodontist. We use staging software to simulate tooth movement and map progress week by week.",
-      image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=800&auto=format&fit=crop"
+      image: "/images/ortho-setup-planning.jpg"
     },
     {
       number: "03",
-      title: "Precise Thermoforming & Trim",
+      title: "Precise Fabrication & Trim",
       subtitle: "Medical-Grade Aligner Fabrication",
-      desc: "Using Class-VI biocompatible multi-layer polymers, we 3D print the dental models and thermoform each aligner. Each tray is laser-scalloped to match the gumline, then hand-polished for comfort.",
-      image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=800&auto=format&fit=crop"
+      desc: "Using premium medical-grade clear materials, we 3D print precision dental models and craft each aligner. Each tray is laser-scalloped to match the gumline, then hand-polished for comfort.",
+      image: "/images/thermoforming-trim.png"
     },
     {
       number: "04",
@@ -87,8 +96,9 @@ export default function HowWeTreat() {
           />
         </div>
         <Reveal className="layout-container relative z-10 text-center space-y-4">
-          <div className="inline-flex items-center space-x-2.5 bg-white/5 text-white px-5 py-2 rounded-full border border-white/10 text-[10px] font-medium uppercase tracking-[0.2em]">
+          <div className="badge badge-underline badge-underline--dark" id="badge-underline-dark">
             <span>Digital Workflow Design</span>
+            <div className="badge-underline__line badge-underline__line--gold"></div>
           </div>
           <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-none">
             How We Treat
@@ -211,7 +221,7 @@ export default function HowWeTreat() {
                         : "text-slate-500 hover:text-brand-600 hover:bg-slate-50"
                     }`}
                   >
-                    {item.title.split(" ")[1] || item.title}
+                    {item.label}
                   </button>
                 ))}
               </div>
@@ -235,6 +245,19 @@ export default function HowWeTreat() {
                     <p className="text-slate-600 text-sm leading-relaxed">
                       {item.desc}
                     </p>
+                    {item.videoUrl && (
+                      <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-sm border border-slate-200 mt-6 mb-4 transition-all duration-300 hover:shadow-md hover:border-slate-300 group bg-slate-50">
+                        {/* Decorative subtle overlay that disappears on hover if wanted, but standard iframe is fine */}
+                        <iframe
+                          src={item.videoUrl}
+                          title={`${item.title} Video Demonstration`}
+                          className="absolute inset-0 w-full h-full"
+                          frameBorder="0"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                        ></iframe>
+                      </div>
+                    )}
                     <div className="grid grid-cols-2 gap-4 pt-4 border-t border-slate-50">
                       <div>
                         <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">Difficulty Profile</span>

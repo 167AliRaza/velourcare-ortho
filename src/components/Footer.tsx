@@ -1,8 +1,9 @@
 "use client";
 
-import { Facebook, Instagram, Linkedin, Phone, Mail, MapPin, Clock, MessageCircle, ArrowUp } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Phone, Mail, MapPin, Clock, ArrowUp } from "lucide-react";
 import { officeAddress, officeHours, officeContact } from "../data";
 import Logo from "./Logo";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 interface FooterProps {
   onNavigate: (page: string) => void;
@@ -36,40 +37,40 @@ export default function Footer({ onNavigate }: FooterProps) {
             </p>
             <div className="flex items-center space-x-3 pt-2">
               <a
-                href="https://facebook.com"
+                href="https://facebook.com/velourcare"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-slate-800 hover:bg-brand-500 hover:text-slate-900 flex items-center justify-center transition-all duration-200 text-slate-400"
-                aria-label="Facebook"
+                aria-label="Follow Vélourcare Ortho on Facebook"
               >
                 <Facebook className="w-4 h-4" />
               </a>
               <a
-                href="https://instagram.com"
+                href="https://instagram.com/velourcare"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-slate-800 hover:bg-brand-500 hover:text-slate-900 flex items-center justify-center transition-all duration-200 text-slate-400"
-                aria-label="Instagram"
+                aria-label="Follow Vélourcare Ortho on Instagram"
               >
                 <Instagram className="w-4 h-4" />
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://linkedin.com/company/velourcare"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-slate-800 hover:bg-brand-500 hover:text-slate-900 flex items-center justify-center transition-all duration-200 text-slate-400"
-                aria-label="LinkedIn"
+                aria-label="Follow Vélourcare Ortho on LinkedIn"
               >
                 <Linkedin className="w-4 h-4" />
               </a>
               <a
-                href="https://whatsapp.com"
+                href={officeContact.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-slate-800 hover:bg-brand-500 hover:text-slate-900 flex items-center justify-center transition-all duration-200 text-slate-400"
-                aria-label="WhatsApp"
+                aria-label="Chat with Vélourcare Ortho on WhatsApp"
               >
-                <MessageCircle className="w-4 h-4" />
+                <WhatsAppIcon className="w-4 h-4" />
               </a>
             </div>
           </div>
@@ -86,8 +87,24 @@ export default function Footer({ onNavigate }: FooterProps) {
               </li>
               <li className="flex items-center space-x-3">
                 <Phone className="w-5 h-5 text-brand-500 shrink-0" />
-                <a href={`tel:${officeContact.phone}`} className="hover:text-white transition-colors">
+                <a
+                  href={`tel:${officeContact.phoneRaw}`}
+                  className="hover:text-white transition-colors"
+                  aria-label="Direct phone call to Vélourcare Ortho"
+                >
                   {officeContact.phone}
+                </a>
+              </li>
+              <li className="flex items-center space-x-3">
+                <WhatsAppIcon className="w-5 h-5 text-brand-500 shrink-0" />
+                <a
+                  href={officeContact.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                  aria-label="Chat with Vélourcare Ortho on WhatsApp"
+                >
+                  {officeContact.whatsapp}
                 </a>
               </li>
               <li className="flex items-center space-x-3">
@@ -192,10 +209,16 @@ export default function Footer({ onNavigate }: FooterProps) {
               Privacy Policy
             </button>
             <button
-              onClick={() => handleNavClick("faqs")}
+              onClick={() => handleNavClick("terms-of-service")}
               className="hover:text-white transition-colors cursor-pointer"
             >
               Terms of Service
+            </button>
+            <button
+              onClick={() => handleNavClick("refund-policy")}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              Refund Policy
             </button>
             <button
               onClick={scrollToTop}

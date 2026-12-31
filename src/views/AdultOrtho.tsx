@@ -1,4 +1,5 @@
 import { Star, ShieldCheck, CheckCircle, Award, Briefcase, Zap, Heart } from "lucide-react";
+import Image from "next/image";
 import Reveal from "../components/Reveal";
 
 export default function AdultOrtho() {
@@ -7,17 +8,19 @@ export default function AdultOrtho() {
       {/* Hero Banner */}
       <section className="bg-slate-900 text-white py-24 relative overflow-hidden">
         <div className="absolute inset-0 opacity-20">
-          <img
-            src="https://images.unsplash.com/photo-1513224502586-d1e602410265?q=80&w=2400&auto=format&fit=crop"
-            className="w-full h-full object-cover"
+          <Image
+            src="/images/adult-ortho.jpg"
+            fill
+            className="object-cover"
             alt="Adult smiling confidently backdrop"
             referrerPolicy="no-referrer"
           />
         </div>
         <Reveal className="layout-container relative z-10 text-center space-y-6">
-          <div className="inline-flex items-center space-x-2.5 bg-white/10 text-white px-5 py-1.5 rounded-full border border-white/20 text-[10px] font-sans font-medium uppercase tracking-[0.2em]">
-            <Briefcase className="w-3.5 h-3.5" />
+          <div className="badge badge-underline badge-underline--dark" id="badge-underline-dark">
+            <Briefcase className="badge-icon" />
             <span>Adult Orthodontics</span>
+            <div className="badge-underline__line badge-underline__line--gold"></div>
           </div>
           <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-tight italic">
             Orthodontics For Adults
@@ -65,11 +68,12 @@ export default function AdultOrtho() {
           </Reveal>
 
           <Reveal variant="right" className="relative">
-            <img
-              src="https://images.unsplash.com/photo-1513224502586-d1e602410265?q=80&w=800"
-              alt="Adult smiling confidently in business setting"
+            <Image
+              src="/images/adult-ortho.jpg"
+              alt="Adult smiling holding clear aligners"
+              width={800}
+              height={600}
               className="rounded-3xl shadow-xl w-full object-cover aspect-[4/3]"
-              referrerPolicy="no-referrer"
             />
             <div className="absolute -bottom-6 -right-6 bg-slate-50 border border-slate-100 rounded-2xl p-6 shadow-xl hidden sm:block max-w-xs text-left">
               <Heart className="w-8 h-8 text-brand-600 mb-2" />
